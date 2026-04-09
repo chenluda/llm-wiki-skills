@@ -20,14 +20,22 @@ LLM Wiki 是一种增量构建并维护持久化 Markdown 知识库的方法。�
 │   ├── articles/              # 网页文章
 │   ├── books/                 # 书籍章节
 │   ├── media/                 # 播客、视频字幕、演讲稿
-│   └── assets/                # 图片附件
+│   ├── assets/                # 图片附件
+│   └── bookmarks/             # 收藏的网站/GitHub项目
 ├── wiki/                      # 知识 Wiki（LLM 维护）
 │   ├── index.md               # 全局索引
 │   ├── log.md                 # 操作日志
 │   ├── entities/              # 人物、项目、产品、工具、公司
 │   ├── concepts/              # 方法论、技术概念、框架
 │   ├── sources/               # 来源摘要（与原始素材一一对应）
-│   └── syntheses/             # 跨源综合分析
+│   ├── syntheses/             # 跨源综合分析
+│   ├── notes/                 # 随手记
+│   │   ├── work/              # 工作相关
+│   │   ├── thoughts/          # 灵感/想法
+│   │   └── daily/             # 日常记录
+│   └── bookmarks/             # 收藏摘要
+│       ├── websites.md        # 网站收藏列表
+│       └── github-projects.md # GitHub项目收藏列表
 ```
 
 ## 快速开始
@@ -70,6 +78,26 @@ LLM Wiki 是一种增量构建并维护持久化 Markdown 知识库的方法。�
 /status
 ```
 
+### 6. 随手记
+
+```bash
+# 快速记录一条笔记
+/note <内容> [--tag <标签>]
+
+# 示例
+/note 今天解决了某个bug --tag work
+```
+
+### 7. 收藏网址/项目
+
+```bash
+# 收藏网站或 GitHub 项目
+/bookmark <URL> [描述] [--tag <标签>]
+
+# 示例
+/bookmark https://github.com/xxx/yyy 一个不错的工具 --tag AI
+```
+
 ## 页面类型
 
 | 类型 | 说明 | 存放位置 |
@@ -78,12 +106,14 @@ LLM Wiki 是一种增量构建并维护持久化 Markdown 知识库的方法。�
 | **concept** | 方法论/概念/框架 | `wiki/concepts/` |
 | **source** | 来源摘要 | `wiki/sources/` |
 | **synthesis** | 综合分析 | `wiki/syntheses/` |
+| **note** | 随手记 | `wiki/notes/` |
+| **bookmark** | 收藏 | `wiki/bookmarks/` |
 
 ## 页面模板
 
 ```markdown
 ---
-type: entity | concept | source | synthesis
+type: entity | concept | source | synthesis | note | bookmark
 tags: [标签1, 标签2]
 sources: [素材路径或URL]
 created: YYYY-MM-DD
